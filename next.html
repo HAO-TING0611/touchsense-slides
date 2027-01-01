@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- iphone:start (1/2) Safari keeps every animated 1920x1080 layer at 3x whatever transform: scale says, about 75 MB each, and kills the tab.
-     A wide viewport with a small page scale makes those layers screen-sized. Desktop, iPad and Android skip this block. ?phone=393x852 previews it on a computer. -->
+     A wide viewport with a small page scale makes those layers screen-sized. Desktop, iPad and Android skip this block. ?phone=393x852 turns it on for a test on a computer. -->
 <script>
 (function(){
 var n=navigator,t=/[?&]phone=(\d+)x(\d+)/.exec(location.search),a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);
@@ -55,13 +55,14 @@ var C="https://cdn.jsdelivr.net/gh/HAO-TING0611/touchsense-slides@873e982c10a4bd
 function go(b){window.__B=b;var s=document.createElement('script');s.src='assets/app.7f6c918b.js';s.onload=function(){setTimeout(pre,400)};document.body.appendChild(s)}
 if(!C)go('');else{var a=new AbortController(),t=setTimeout(function(){a.abort()},3000);fetch(C+'assets/g2-qr-github.76914152.svg',{signal:a.signal}).then(function(r){clearTimeout(t);go(r.ok?C:'')},function(){clearTimeout(t);go('')})}
 addEventListener('error',function(e){var x=e.target;if(C&&x&&x.src&&x.src.indexOf(C)===0){x.src=x.src.slice(C.length)}},true);
-/* iphone:start (2/2) phones and tablets only fetch the next two pages' pictures, and let go of the ones behind */
-function lite(){var kept={};setInterval(function(){if(busy())return;var c=Math.max(0,(+location.hash.slice(1)||1)-1),k;for(k in kept)if(k<c||k>c+2)delete kept[k];
-for(k=c+1;k<=c+2&&P[k];k++){if(!kept[k]){kept[k]=P[k].filter(function(f){return !/mp4$/.test(f)}).map(function(f){var m=new Image();m.fetchPriority='low';m.src=window.__B+'assets/'+f;return m});return}if(kept[k].some(function(m){return !m.complete}))return}},400)}
-/* iphone:end (2/2) */
-function pre(){if(window.__lite||matchMedia('(pointer: coarse)').matches)return lite();var done={},keep=window.__keep=[],n=0;
+function pre(){var done={},keep=window.__keep=[],n=0;
 function next(){var c=Math.max(0,(+location.hash.slice(1)||1)-1);for(var k=0;k<P.length;k++){var l=P[(c+k)%P.length];for(var i=0;i<l.length;i++)if(!done[l[i]]){done[l[i]]=1;return l[i]}}}
 function busy(){var c=document.querySelector('[data-osd-current-page]');return !c||[].some.call(c.querySelectorAll('img'),function(i){return !i.complete})}
+/* iphone:start (2/2) phones and tablets only fetch the next two pages' pictures, and let go of the ones behind */
+var kept={};function lite(){if(busy())return;var c=Math.max(0,(+location.hash.slice(1)||1)-1),k;for(k in kept)if(k<c||k>c+2)delete kept[k];
+for(k=c+1;k<=c+2&&P[k];k++){if(!kept[k]){kept[k]=P[k].filter(function(f){return !/mp4$/.test(f)}).map(function(f){var m=new Image();m.fetchPriority='low';m.src=window.__B+'assets/'+f;return m});return}if(kept[k].some(function(m){return !m.complete}))return}}
+if(window.__lite||matchMedia('(pointer: coarse)').matches)return void setInterval(lite,400);
+/* iphone:end (2/2) */
 function run(){if(busy())return void setTimeout(run,120);var f=next();if(!f){if(++n===4)window.__cached=1;return}var u=window.__B+'assets/'+f;
 if(/mp4$/.test(f))fetch(u,{priority:'low'}).then(function(r){return r.arrayBuffer()}).then(run,run);else{var m=new Image();m.fetchPriority='low';m.onload=m.onerror=run;m.src=u;keep.push(m)}}
 run();run();run();run()}
@@ -76,7 +77,7 @@ document.getAnimations().forEach(function(a){var e=a.effect&&a.effect.target;if(
 c.querySelectorAll('video').forEach(function(v){S.add(v);vids[v.currentSrc.split('/').pop()]=Math.max(vids[v.currentSrc.split('/').pop()]||0,v.currentTime)});
 var A=0;S.forEach(function(e){A+=e.offsetWidth*e.offsetHeight});if(!R[p]||A>R[p][0])R[p]=[A,S.size];
 c.querySelectorAll('img').forEach(function(i){if(i.complete&&!i.naturalWidth)bad['img '+p+' '+i.src]=1})}
-setInterval(sample,60);
+setInterval(sample,60);if(/hold/.test(location.search)){setTimeout(function(){px.textContent='HOLD lite='+(window.__lite||0)+' bad='+JSON.stringify(Object.keys(bad))+' '+performance.getEntriesByType('resource').map(function(r){return r.name.split('/').pop()}).join(' ');document.body.appendChild(px)},9000);return}
 var n=0;var iv=setInterval(function(){if(!document.querySelector('[data-osd-current-page]'))return;n++;
 window.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',code:'ArrowRight',bubbles:true,cancelable:true}));
 var done=/#40$/.test(location.hash)&&++t0>5||n>400;if(done){clearInterval(iv);var f=function(a,c){return Math.round(a*4*c*c/1e6)};
