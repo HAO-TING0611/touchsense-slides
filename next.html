@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- iphone:start (1/2) Safari keeps every animated 1920x1080 layer at 3x whatever transform: scale says, about 75 MB each, and kills the tab.
+     A wide viewport with a small page scale makes those layers screen-sized. Desktop, iPad and Android skip this block. ?phone=393x852 previews it on a computer. -->
+<script>
+(function(){
+var n=navigator,t=/[?&]phone=(\d+)x(\d+)/.exec(location.search),a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);
+if(t){a=Math.min(t[1],t[2]);b=Math.max(t[1],t[2])}
+else if(!(/iPhone|iPod/.test(n.userAgent)||(/Mac/.test(n.platform)&&n.maxTouchPoints>1&&a<600)))return;
+var h=document.documentElement,mm=window.matchMedia.bind(window),land=mm('(orientation: landscape)'),s=1;
+function fit(){var l=t?+t[1]>+t[2]:land.matches,w=l?b:a,v=l?a:b;s=Math.max(.26,Math.min(w/1920,v/1080));var W=Math.round(w/s);s=w/W;var k=s.toFixed(5);
+document.querySelector('meta[name=viewport]').content='width='+W+', initial-scale='+k+', minimum-scale='+k+', maximum-scale='+k+', viewport-fit=cover';h.style.setProperty('--k',(1/s).toFixed(4))}
+fit();land.addEventListener('change',fit);h.classList.add('iphone');window.__lite=1;
+window.matchMedia=function(q){return mm(q==='(max-width: 767.98px)'?'all':q)};
+['gesturestart','gesturechange'].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});
+var p=null;
+addEventListener('touchstart',function(e){var c=e.touches[0];p=e.touches.length===1?{x:c.clientX,y:c.clientY,t:performance.now()}:null},{capture:true,passive:true});
+addEventListener('touchend',function(e){var c=e.changedTouches[0],o=p;p=null;if(!o||!c)return;var x=Math.abs(c.clientX-o.x)*s,d=performance.now()-o.t;if(!(x>=50&&d<=600||x>=24&&x/Math.max(d,1)>=.4))e.stopPropagation()},true);
+})();
+</script>
+<style>
+html.iphone{touch-action:pan-x pan-y}
+html.iphone [data-osd-chrome]>*{zoom:var(--k)}
+html.iphone [data-osd-chrome] .md\:flex{display:none}
+html.iphone [data-osd-chrome] .md\:hidden{display:flex}
+html.iphone [data-osd-chrome]>[data-state]{padding-bottom:.75rem}
+html.iphone [role=dialog]{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#0a1420}
+html.iphone [data-osd-freeze-motion]{content-visibility:auto}
+html.iphone [data-osd-freeze-motion],html.iphone [data-osd-freeze-motion] *{animation:none!important}
+</style>
+<!-- iphone:end (1/2) -->
+<title>觸見 TouchSense｜專題簡報</title>
+<meta name="description" content="戴在手背上的感測手套，手碰到東西之前先提醒高溫、低溫和尖銳物。">
+<meta property="og:title" content="觸見 TouchSense｜專題簡報">
+<meta property="og:description" content="戴在手背上的感測手套，手碰到東西之前先提醒高溫、低溫和尖銳物。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hao-ting0611.github.io/touchsense-slides/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04101f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e2a43'/%3E%3Cg fill='%23f07832'%3E%3Ccircle cx='16' cy='8.5' r='3.6'/%3E%3Ccircle cx='8.5' cy='16' r='3.6'/%3E%3Ccircle cx='23.5' cy='16' r='3.6'/%3E%3Ccircle cx='16' cy='23.5' r='3.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="script" href="assets/app.7f6c918b.js">
+<link rel="stylesheet" href="assets/app.7f6c918b.css">
+<style>html,body{margin:0;background:#04101f}</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="boot" style="position:fixed;inset:0;display:grid;place-items:center;color:#cfe0ee;font:600 28px 'Noto Sans TC','Microsoft JhengHei',sans-serif">觸見　載入中</div>
+<script>
+(function(){
+var C="https://cdn.jsdelivr.net/gh/HAO-TING0611/touchsense-slides@873e982c10a4bdbb425630597380c6375082498e/",P=[["g2-cover-shade.4cd752d2.webp","g2-cover-hand.204de28e.webp","g2-logo-white.eff7cac8.svg"],["g1-hot.b91c0099.webp","g1-heat.01b35d66.webp","g1-sharp.5d2ecff9.webp"],["g1-hand-shadow.5202b389.webp","g1-cup.40c59f6a.webp","g1-hand.c5432660.webp"],["g1-cane.7140aedf.webp","g1-phone.f1b06f7c.webp","g1-therm.6ba5087f.webp"],["g2-hero-cut.f1899699.webp","g2-hero-b.45c23a40.webp","g2-hero-a.c7c4829d.webp","g2-logo-mark.b2b7a349.svg"],["g3-p6.a714a588.mp4","g3-p6-first.f6d7c918.webp","g3-p6-last.ae148ecb.webp"],["g4-explode.6fdcb0ca.mp4","g4-explode-first.ce218879.webp"],["g4-open.414a4302.mp4","g4-open-first.1e2ccc06.webp","g4-lit-a.6f3d8870.webp","g4-lit-b.ce7c6052.webp","g4-lit-c.dbc1a499.webp","g4-appicon.5db40895.webp","g4-mark.0067f79e.webp","g4-app.905a1857.webp"],["g5-yoke.64b89890.mp4","g5-yoke-first.9c971f66.webp"],["g5-tof-new.de9bfe08.webp","g5-tof-old.f27341d6.webp","g5-cam-board.65491de1.webp","g5-cam-lens.b65e9a5e.webp","g5-cam-frame.9912b824.webp"],["g5-sus-skin.790e1e04.webp","g5-sus-spring.2e14bbb4.webp","g5-sus-motor.1f3ee9b8.webp","g5-sus-plate.e1c6a776.webp"],["g5-hands.76b04092.mp4","g5-hands-first.4b01c205.webp"],["g5-motors-off.9b253b35.webp","g5-motors-all.8c26c7a1.webp","g5-motors-nav.b594b219.webp"],["g10-bat.534acc01.webp","g10-max.974f3e74.webp","g10-bq.4ab3a9e4.webp","g10-plug.1a9fa5af.webp","g10-motor.ba01be30.webp","g10-buz.4daa97b9.webp","g10-sw-lever.797599fb.webp","g10-sw-body.e573c463.webp","g10-tps.92e71859.webp","g10-dk.a11a6ca4.webp","g10-xiao.e2b4be9c.webp","g10-mlx.73b265ce.webp","g10-tof.e718c4c8.webp","g10-c470.e046ddf0.webp","g10-c22.f3e8f713.webp","g10-c100.faa2dcf5.webp"],["g10-board.29c218ed.webp","g10-w-i2c0.553bae32.webp","g10-w-uart.34f6c822.webp","g10-w-i2c1.4663b5f1.webp","g10-w-stat.82ec5f37.webp","g10-w-pwm.4826d2a6.webp","g10-w-buz.eef18cdd.webp"],["g6-old.cc5f8a23.mp4","g6-old-a.2d4b84a0.webp","g6-old-1.076c8d9d.webp","g6-old-2.7db03d2c.webp","g6-old-3.bbc14133.webp","g6-old-4.c6ed3f5a.webp","g6-old-end.2a29ab68.webp"],["g6-new.b16f5c8b.mp4","g6-new-first.e58e71d1.webp","g6-new-end.710fb809.webp"],["g6-pcb.8ee909d7.mp4","g6-pcb-first.90e4a4d2.webp","g6-pcb-back.7e618bd7.mp4","g6-pcb-stack.82236595.webp","g6-pcb-hero.0326d62f.webp"],["g6-v2.44a4fda5.mp4","g6-v2-first.51032f19.webp","g6-v2-hero.093996f7.webp","g6-v2-inside.bd9071ca.webp"],["g7-tof.a2219945.webp","g7-mlx.51107a85.webp","g7-gauge.7dfcbe98.webp","g7-xiao.f8027cb8.webp","g7-motor.7bc31e3b.webp","g7-esp.95215bd7.webp"],["g7-r0.ea501d56.webp","g7-r1.81be7002.webp","g7-r2.bc863013.webp","g7-r3.9cf2c8d6.webp","g7-frame.d920bb1c.webp","g7-app.8b93dde4.webp"],["g3-p21.52d04590.mp4","g3-p21-first.98b37f80.webp","g3-p21-last.24be23f0.webp","g3-photo-tof.50a3cd4c.jpg"],["g3-p22.f4543da9.mp4","g3-p22-first.24be23f0.webp","g3-p22-last.0fcd2d13.webp","g3-heat.5abe5f41.webp","g3-photo-heat.088c1ef2.jpg"],["g3-p23.554de0da.mp4","g3-p23-first.0fcd2d13.webp","g3-p23-last.898b6d1f.webp","g3-glove-scissors.7308f2b8.jpg"],["g12-scissors.60b8457e.jpg","g12-pixels.458a89e3.webp","g12-maps.2bda9ada.webp","g12-vec.efb08394.webp"],["g11-reach-last.44727ee1.webp","g11-reach.7b6f511e.mp4","g11-reach-first.20d91648.webp","g11-cam-last.4bcc6e1a.webp","g11-cam.f661ccfc.mp4","g11-cam-first.b3b805d8.webp","g11-heat-no.43a6f672.webp","g11-heat-dta.7ee5c8fd.webp"],["g11-reach-last.44727ee1.webp","g11-cam-last.4bcc6e1a.webp","g11-heat-no.43a6f672.webp","g11-heat-dta.7ee5c8fd.webp","g11-depth.9743efe4.webp","g11-tof.d7f95968.webp","g11-occ.e77222d2.webp"],["g8-logo-python.7ef53dce.svg","g8-logo-kotlin.6e8e2e9d.svg","g8-logo-cpp.19194d0b.svg","g8-logo-pytorch.c19a5ef3.svg","g8-logo-ultralytics.468b5ba7.svg","g8-logo-kicad.3d5797b1.svg","g8-logo-blender.371610ab.svg","g8-logo-compose.8e426c14.svg","g8-logo-onnx.f1ef8521.svg","g8-logo-arduino.f801aa2d.svg"],["g8-cam-apple.d478f637.webp","g8-cam-cup.519b2a99.webp","g8-cam-cup-marked.ba1b8d38.webp","g8-app-name.f43e1d97.webp","g8-app-status.01f73102.webp"],["g8-glove-thermal.b2e52b32.webp","g8-part-motors.9bef4341.webp","g8-part-battery.edf72072.webp","g8-app-name.f43e1d97.webp","g8-cam-cup.519b2a99.webp","g8-cam-cup-marked.ba1b8d38.webp","g8-glove-tap.b3b28bc7.mp4","g8-glove-whole.c2832ae7.webp","g8-glove-to-motors.a324d8dd.mp4","g8-glove-to-battery.9edf40b7.mp4","g8-app-status.01f73102.webp"],["g8-glove-motors.594b2336.webp","g8-glove-motors-b.04bb8800.webp","g8-glove-to-shut.257f04c9.mp4","g8-part-battery.edf72072.webp","g8-glove-whole.c2832ae7.webp","g8-app-status.01f73102.webp"],["g8-heat.ab2db82e.webp","g8-glove-whole.c2832ae7.webp","g8-app-status.01f73102.webp"],["g9-gate.f36516e9.mp4","g9-gate-first.5da03d4a.webp","g9-gate-last.ee46b46a.webp"],["g9-ring-dim.295df7e2.webp","g9-ring-lit.51537cff.webp","g9-app-status.01f73102.webp","g9-app-check.426edcba.mp4","g9-app-check-first.069e100d.webp"],["g2-demo.5a75bf7c.mp4","g2-demo-first.cdcb5ae9.webp"],["g9-road-floor.fce5c0b4.webp","g9-road.65f88832.webp","g9-road-hand.a4bcce86.webp"],["g9-cup.6c8e2100.webp","g9-hand.66797547.webp","g9-hand-x.5af3d679.webp"],["g2-macro.34e51bf4.webp"],[],["g2-close-shade.f2be015c.webp","g2-close-hand.ae0c57ad.webp","g2-qr-github.76914152.svg","g2-qr-release.03d8fba2.svg"]];
+function go(b){window.__B=b;var s=document.createElement('script');s.src='assets/app.7f6c918b.js';s.onload=function(){setTimeout(pre,400)};document.body.appendChild(s)}
+if(!C)go('');else{var a=new AbortController(),t=setTimeout(function(){a.abort()},3000);fetch(C+'assets/g2-qr-github.76914152.svg',{signal:a.signal}).then(function(r){clearTimeout(t);go(r.ok?C:'')},function(){clearTimeout(t);go('')})}
+addEventListener('error',function(e){var x=e.target;if(C&&x&&x.src&&x.src.indexOf(C)===0){x.src=x.src.slice(C.length)}},true);
+/* iphone:start (2/2) phones and tablets only fetch the next two pages' pictures, and let go of the ones behind */
+function lite(){var kept={};setInterval(function(){if(busy())return;var c=Math.max(0,(+location.hash.slice(1)||1)-1),k;for(k in kept)if(k<c||k>c+2)delete kept[k];
+for(k=c+1;k<=c+2&&P[k];k++){if(!kept[k]){kept[k]=P[k].filter(function(f){return !/mp4$/.test(f)}).map(function(f){var m=new Image();m.fetchPriority='low';m.src=window.__B+'assets/'+f;return m});return}if(kept[k].some(function(m){return !m.complete}))return}},400)}
+/* iphone:end (2/2) */
+function pre(){if(window.__lite||matchMedia('(pointer: coarse)').matches)return lite();var done={},keep=window.__keep=[],n=0;
+function next(){var c=Math.max(0,(+location.hash.slice(1)||1)-1);for(var k=0;k<P.length;k++){var l=P[(c+k)%P.length];for(var i=0;i<l.length;i++)if(!done[l[i]]){done[l[i]]=1;return l[i]}}}
+function busy(){var c=document.querySelector('[data-osd-current-page]');return !c||[].some.call(c.querySelectorAll('img'),function(i){return !i.complete})}
+function run(){if(busy())return void setTimeout(run,120);var f=next();if(!f){if(++n===4)window.__cached=1;return}var u=window.__B+'assets/'+f;
+if(/mp4$/.test(f))fetch(u,{priority:'low'}).then(function(r){return r.arrayBuffer()}).then(run,run);else{var m=new Image();m.fetchPriority='low';m.onload=m.onerror=run;m.src=u;keep.push(m)}}
+run();run();run();run()}
+})();
+</script>
+<script>
+if(/diag/.test(location.search))(function(){
+var R={},bad={},vids={},t0=0,px=document.createElement('pre');px.id='diag';px.style.cssText='position:fixed;left:0;top:0;z-index:999;font:12px monospace;background:#fff;color:#000;margin:0;max-height:100vh;overflow:auto';
+addEventListener('error',function(e){bad['err:'+(e.message||(e.target&&(e.target.src||e.target.tagName)))]=1},true);
+function sample(){var c=document.querySelector('[data-osd-current-page]');if(!c)return;var p=+c.dataset.osdCurrentPage+1,S=new Set();
+document.getAnimations().forEach(function(a){var e=a.effect&&a.effect.target;if(!e||!c.contains(e)||!(e instanceof HTMLElement))return;var k=a.effect.getKeyframes().some(function(f){return 'transform'in f||'opacity'in f||'filter'in f||'scale'in f||'translate'in f});if(k)S.add(e)});
+c.querySelectorAll('video').forEach(function(v){S.add(v);vids[v.currentSrc.split('/').pop()]=Math.max(vids[v.currentSrc.split('/').pop()]||0,v.currentTime)});
+var A=0;S.forEach(function(e){A+=e.offsetWidth*e.offsetHeight});if(!R[p]||A>R[p][0])R[p]=[A,S.size];
+c.querySelectorAll('img').forEach(function(i){if(i.complete&&!i.naturalWidth)bad['img '+p+' '+i.src]=1})}
+setInterval(sample,60);
+var n=0;var iv=setInterval(function(){if(!document.querySelector('[data-osd-current-page]'))return;n++;
+window.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',code:'ArrowRight',bubbles:true,cancelable:true}));
+var done=/#40$/.test(location.hash)&&++t0>5||n>400;if(done){clearInterval(iv);var f=function(a,c){return Math.round(a*4*c*c/1e6)};
+px.textContent='DIAG-DONE steps='+n+' lite='+(window.__lite||0)+' inner='+innerWidth+'x'+innerHeight+' imgs='+performance.getEntriesByType('resource').filter(function(r){return /webp|jpg/.test(r.name)}).length+' mp4='+performance.getEntriesByType('resource').filter(function(r){return /mp4/.test(r.name)}).length+' | page:layers old@3x/portrait@.78/landscape@1.09 MB | '+Object.keys(R).map(function(p){var r=R[p];return p+':'+r[1]+' '+f(r[0],3)+'/'+f(r[0],.78)+'/'+f(r[0],1.09)}).join(' | ')+' || bad '+JSON.stringify(Object.keys(bad))+' || clips '+JSON.stringify(vids);document.body.appendChild(px)}},700)})();
+</script>
+</body>
+</html>
