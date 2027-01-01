@@ -13,4 +13,8 @@
 
 程式碼與 App 安裝檔：<https://github.com/HAO-TING0611/TouchSense>
 
+## iPhone 版的處理
+
+`index.html` 裡標了 `iphone:start`／`iphone:end` 的三段是給 iPhone 用的：Safari 會把每一層 1920×1080 的動畫圖層用 3 倍解析度存，CSS `transform: scale` 縮小也一樣，第 1 頁就要 500 MB 以上，分頁會當掉。做法是在 iPhone 改用很寬的 viewport，圖層就只有螢幕大小；手機和平板也只預載後兩頁的圖。重新打包時要把這三段一起放回打包腳本的網頁樣板，不然問題會回來。
+
 這裡放的是打包好的網頁，不是原始檔。照片出處標在簡報的頁面上；字型是 Noto Sans TC 與 Roboto Flex（SIL Open Font License 1.1）。
